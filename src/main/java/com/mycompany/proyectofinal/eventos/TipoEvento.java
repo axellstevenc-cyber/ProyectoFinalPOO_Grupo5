@@ -23,4 +23,3 @@ public enum TipoEvento {
     @Override
     public String toString() { return nombre; }
 }
- 
