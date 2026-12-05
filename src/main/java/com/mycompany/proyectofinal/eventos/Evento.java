@@ -30,7 +30,7 @@ public class Evento implements Serializable {
     private ArrayList<ProductoEvento> listaProductosDelEvento;
 
     public Evento(String codigoEvento, String nombreEvento, String nombreCliente, String contactoCliente, TipoEvento tipoEvento, LocalDateTime fechaHora, int duracionHoras,
-            String lugar, int cantidadInvitados, EstadoEvento estadoEvento) {
+            String lugar, int cantidadInvitados) {
         if (codigoEvento == null || codigoEvento.isBlank()) {
             throw new IllegalArgumentException("El codigo es obligatorio.");
         }
@@ -43,7 +43,7 @@ public class Evento implements Serializable {
         setDuracionHoras(duracionHoras);
         setLugar(lugar);
         setCantidadInvitados(cantidadInvitados);
-        setEstadoEvento(estadoEvento);
+        this.estadoEvento = EstadoEvento.COTIZADO;
         listaProductosDelEvento = new ArrayList<>();
     }
 
@@ -160,13 +160,6 @@ public class Evento implements Serializable {
         return estadoEvento;
     }
 
-    public void setEstadoEvento(EstadoEvento estadoEvento) {
-        if (estadoEvento == null) {
-            throw new IllegalArgumentException("El estado del evento es obligatorio.");
-        }
-        this.estadoEvento = estadoEvento;
-    }
-
     public ArrayList<ProductoEvento> getListaProductosDelEvento() {
         return new ArrayList<>(listaProductosDelEvento);
     }
@@ -236,6 +229,27 @@ public class Evento implements Serializable {
     public DatosCobro generarDatosCobro() {
         DatosCobro datosEvento = new DatosCobro(duracionHoras, cantidadInvitados);
         return datosEvento;
+    }
+
+    public void confirmarEvento() {
+        if (estadoEvento != EstadoEvento.COTIZADO) {
+            throw new IllegalStateException("Solo se puede confirmar un evento cotizado. Estado actual: " + estadoEvento);
+        }
+        estadoEvento = EstadoEvento.CONFIRMADO;
+    }
+
+    public void cancelarEvento() {
+        if (estadoEvento != EstadoEvento.CONFIRMADO) {
+            throw new IllegalStateException("Solo se puede cancelar un evento confirmado. Estado actual: " + estadoEvento);
+        }
+        estadoEvento = EstadoEvento.CANCELADO;
+    }
+
+    public void marcarRealizado() {
+        if (estadoEvento != EstadoEvento.CONFIRMADO) {
+            throw new IllegalStateException("Solo se puede marcar como realizado un evento confirmado. Estado actual: " + estadoEvento);
+        }
+        estadoEvento = EstadoEvento.REALIZADO;
     }
 
     @Override

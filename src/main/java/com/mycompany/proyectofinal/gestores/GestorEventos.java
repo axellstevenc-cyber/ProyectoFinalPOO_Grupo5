@@ -19,7 +19,6 @@ import java.util.ArrayList;
  *
  * @author axelher67
  */
-
 public class GestorEventos implements Serializable {
 
     private static final String ARCHIVO = "Archivos/gestorEventos.txt";
@@ -41,11 +40,11 @@ public class GestorEventos implements Serializable {
 
     public Evento agregarEvento(String nombreEvento, String nombreCliente, String contactoCliente,
             TipoEvento tipoEvento, LocalDateTime fechaHora, int duracionHoras, String lugar,
-            int cantidadInvitados, EstadoEvento estadoEvento) {
+            int cantidadInvitados) {
         validarFechaNueva(fechaHora);
         String codigo = String.format("EVE-%03d", siguienteCodigo);
         Evento e = new Evento(codigo, nombreEvento, nombreCliente, contactoCliente, tipoEvento,
-                fechaHora, duracionHoras, lugar, cantidadInvitados, estadoEvento);
+                fechaHora, duracionHoras, lugar, cantidadInvitados);
         eventos.add(e);
         siguienteCodigo++;
         guardarDatos();
@@ -63,7 +62,7 @@ public class GestorEventos implements Serializable {
 
     public void modificarEvento(String codigo, String nombreEvento, String nombreCliente,
             String contactoCliente, TipoEvento tipoEvento, LocalDateTime fechaHora,
-            int duracionHoras, String lugar, int cantidadInvitados, EstadoEvento estadoEvento) {
+            int duracionHoras, String lugar, int cantidadInvitados) {
         Evento e = obtenerEvento(codigo);
 
         if (!fechaHora.toLocalDate().equals(e.getFechaHora().toLocalDate())) {
@@ -78,7 +77,6 @@ public class GestorEventos implements Serializable {
         e.setDuracionHoras(duracionHoras);
         e.setLugar(lugar);
         e.setCantidadInvitados(cantidadInvitados);
-        e.setEstadoEvento(estadoEvento);
         guardarDatos();
     }
 
@@ -91,7 +89,7 @@ public class GestorEventos implements Serializable {
         return new ArrayList<>(eventos);
     }
 
-    public ArrayList<Evento> listarPorMesaYAnio(YearMonth mes) {
+    public ArrayList<Evento> listarPorMesYAnio(YearMonth mes) {
         ArrayList<Evento> resultados = new ArrayList<>();
         for (Evento e : eventos) {
             if (YearMonth.from(e.getFechaHora()).equals(mes)) {
@@ -100,12 +98,12 @@ public class GestorEventos implements Serializable {
         }
         return resultados;
     }
-    
-    public double calcularTotalMes(YearMonth mes){
-        double totalMes=0;
+
+    public double calcularTotalMes(YearMonth mes) {
+        double totalMes = 0;
         for (Evento e : eventos) {
-            if (YearMonth.from(e.getFechaHora()).equals(mes) && e.getEstadoEvento()!= EstadoEvento.CANCELADO) {
-                totalMes+=e.calcularTotal();
+            if (YearMonth.from(e.getFechaHora()).equals(mes) && e.getEstadoEvento() != EstadoEvento.CANCELADO) {
+                totalMes += e.calcularTotal();
             }
         }
         return totalMes;
@@ -170,6 +168,21 @@ public class GestorEventos implements Serializable {
         if (fechaHora == null || fechaHora.toLocalDate().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha no puede ser anterior a hoy");
         }
+    }
+
+    public void confirmarEvento(String codigo) {
+        obtenerEvento(codigo).confirmarEvento();
+        guardarDatos();
+    }
+
+    public void cancelarEvento(String codigo) {
+        obtenerEvento(codigo).cancelarEvento();
+        guardarDatos();
+    }
+
+    public void marcarRealizado(String codigo) {
+        obtenerEvento(codigo).marcarRealizado();
+        guardarDatos();
     }
 
     public void guardarDatos() {

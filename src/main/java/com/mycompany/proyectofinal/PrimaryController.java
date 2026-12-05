@@ -72,7 +72,7 @@ public class PrimaryController {
     }
 
     public void actualizarPantalla() {
-        listaEventoMes.setAll(gestor.listarPorMesaYAnio(periodoActual));
+        listaEventoMes.setAll(gestor.listarPorMesYAnio(periodoActual));
         String textPeriodoActual = periodoActual.format(formatoMes);
         textPeriodoActual = textPeriodoActual.substring(0, 1).toUpperCase() + textPeriodoActual.substring(1);
         lblPeriodo.setText(textPeriodoActual);
