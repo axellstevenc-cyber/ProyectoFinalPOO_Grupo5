@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectofinal.EventoFormularioController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <Button onAction="#volver" text="‹ Inicio" styleClass="button-light"/>
+            <Label fx:id="lblTitulo" text="Registrar evento" styleClass="brand"/>
+        </HBox>
+        <GridPane hgap="12" vgap="10" styleClass="form-card">
+            <Label text="Nombre del evento" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombre" promptText="Ej. Boda Rodríguez" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label text="Nombre del cliente" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="txtCliente" promptText="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Teléfono o correo" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtContacto" promptText="Contacto" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <Label text="Tipo de evento" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Selecciona tipo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label text="Fecha" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="Hora (HH:mm)" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtHora" promptText="18:00" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <Label text="Duración en horas" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtDuracion" promptText="Ej. 5" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label text="Lugar" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <TextField fx:id="txtLugar" promptText="Salón o dirección" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            <Label text="Cantidad de invitados" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtInvitados" promptText="Ej. 100" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+            <columnConstraints>
+                <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" percentWidth="34"/>
+                <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" percentWidth="33"/>
+                <javafx.scene.layout.ColumnConstraints hgrow="ALWAYS" percentWidth="33"/>
+            </columnConstraints>
+        </GridPane>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Servicios para el evento" styleClass="section-title"/>
+            <ComboBox fx:id="cmbProducto" prefWidth="430" promptText="Selecciona del catálogo"/>
+            <Button onAction="#agregarServicio" text="Agregar" styleClass="button-primary"/>
+            <Button onAction="#quitarServicio" text="Quitar seleccionado" styleClass="button-light"/>
+        </HBox>
+        <TableView fx:id="tablaLineas" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colServicio" prefWidth="250" text="Servicio"/>
+                <TableColumn fx:id="colProveedor" prefWidth="180" text="Proveedor"/>
+                <TableColumn fx:id="colUnidad" prefWidth="120" text="Unidad"/>
+                <TableColumn fx:id="colCantidad" prefWidth="100" text="Cantidad"/>
+                <TableColumn fx:id="colSubtotal" prefWidth="150" text="Subtotal"/>
+            </columns>
+            <placeholder><Label text="Agrega los servicios que incluirá el evento."/></placeholder>
+        </TableView>
+        <HBox alignment="CENTER_RIGHT" spacing="18" styleClass="panel">
+            <Label fx:id="lblSubtotal" text="Subtotal: L 0.00" styleClass="section-title"/>
+            <Label fx:id="lblIsv" text="ISV 15%: L 0.00" styleClass="section-title"/>
+            <Label fx:id="lblTotal" text="Total: L 0.00" styleClass="total-label"/>
+            <Button onAction="#guardarEvento" text="Guardar y volver al listado" styleClass="button-primary"/>
+        </HBox>
+    </children>
+</VBox>

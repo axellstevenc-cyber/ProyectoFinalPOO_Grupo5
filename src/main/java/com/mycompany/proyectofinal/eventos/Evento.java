@@ -16,6 +16,7 @@ import java.util.ArrayList;
  */
 public class Evento implements Serializable {
 
+    private static final long serialVersionUID = 4167307604196440778L;
     private static final double PORCENTAJE_ISV = 0.15;
     private final String codigoEvento;
     private String nombreEvento;
@@ -194,6 +195,21 @@ public class Evento implements Serializable {
 
     }
 
+    public void reemplazarProductosEvento(ArrayList<ProductoEvento> productos) {
+        if (productos == null) {
+            throw new IllegalArgumentException("La lista de productos es obligatoria.");
+        }
+        ArrayList<ProductoEvento> copia = new ArrayList<>();
+        for (ProductoEvento producto : productos) {
+            if (producto == null || copia.stream().anyMatch(productoExistente
+                    -> productoExistente.getCodigoProducto().equalsIgnoreCase(producto.getCodigoProducto()))) {
+                throw new IllegalArgumentException("La lista contiene productos inválidos o repetidos.");
+            }
+            copia.add(new ProductoEvento(producto));
+        }
+        listaProductosDelEvento = copia;
+    }
+
     public void modificarCantidad(String codigo, Integer cantidad) {
         ProductoEvento pe = buscarProductoEvento(codigo);
         if (pe == null) {
@@ -239,8 +255,8 @@ public class Evento implements Serializable {
     }
 
     public void cancelarEvento() {
-        if (estadoEvento != EstadoEvento.CONFIRMADO) {
-            throw new IllegalStateException("Solo se puede cancelar un evento confirmado. Estado actual: " + estadoEvento);
+        if (estadoEvento != EstadoEvento.COTIZADO && estadoEvento != EstadoEvento.CONFIRMADO) {
+            throw new IllegalStateException("Solo se puede cancelar un evento cotizado o confirmado. Estado actual: " + estadoEvento);
         }
         estadoEvento = EstadoEvento.CANCELADO;
     }

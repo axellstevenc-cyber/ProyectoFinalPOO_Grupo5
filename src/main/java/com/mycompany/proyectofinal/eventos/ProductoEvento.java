@@ -14,6 +14,7 @@ import java.io.Serializable;
  */
 public class ProductoEvento implements Serializable {
  
+    private static final long serialVersionUID = -1706911489875512248L;
     private final String codigoProducto;
     private final String descripcion;
     private final double costoUnitario;
@@ -28,6 +29,15 @@ public class ProductoEvento implements Serializable {
         this.nombreProveedor = p.getProveedor().getNombre();
         this.tipoCobro = p.getTipoCobro();
         setCantidadManual(cantidadManual);
+    }
+
+    public ProductoEvento(ProductoEvento original) {
+        this.codigoProducto = original.codigoProducto;
+        this.descripcion = original.descripcion;
+        this.costoUnitario = original.costoUnitario;
+        this.nombreProveedor = original.nombreProveedor;
+        this.tipoCobro = original.tipoCobro;
+        this.cantidadManual = original.cantidadManual;
     }
  
     public Integer getCantidadManual() {

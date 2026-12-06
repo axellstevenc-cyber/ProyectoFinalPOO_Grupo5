@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" styleClass="page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.proyectofinal.EventoDetalleController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="topbar">
+            <Button onAction="#inicio" styleClass="button-light" text="‹ Inicio" />
+            <Label fx:id="lblNombre" styleClass="brand" text="Detalle del evento" />
+            <HBox HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnEditar" onAction="#editar" styleClass="button-light" text="Modificar" />
+            <Button onAction="#cotizar" styleClass="button-primary" text="Generar cotización" />
+            <Button onAction="#eliminar" styleClass="button-danger" text="Eliminar" />
+        </HBox>
+        <VBox spacing="8" styleClass="form-card">
+            <Label fx:id="lblCliente" styleClass="section-title" text="Cliente" />
+            <Label fx:id="lblDatos" text="Datos del evento" wrapText="true" />
+            <Label fx:id="lblEstado" styleClass="muted" text="Estado" />
+        </VBox>
+        <Label styleClass="section-title" text="Servicios incluidos" />
+        <TableView fx:id="tablaLineas" styleClass="data-table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colServicio" prefWidth="220" text="Descripción" />
+                <TableColumn fx:id="colProveedor" prefWidth="170" text="Proveedor" />
+                <TableColumn fx:id="colUnidad" prefWidth="110" text="Unidad" />
+                <TableColumn fx:id="colCantidad" prefWidth="90" text="Cantidad" />
+                <TableColumn fx:id="colCosto" prefWidth="120" text="Costo unitario" />
+                <TableColumn fx:id="colSubtotal" prefWidth="140" text="Subtotal" />
+            </columns>
+            <placeholder><Label text="Este evento todavía no tiene servicios." /></placeholder>
+        </TableView>
+        <HBox alignment="CENTER_RIGHT" spacing="16" styleClass="panel">
+            <Button fx:id="btnConfirmar" onAction="#confirmar" styleClass="button-success" text="Confirmar evento" />
+            <Button fx:id="btnCancelar" onAction="#cancelar" styleClass="button-danger" text="Cancelar evento" />
+            <Button fx:id="btnRealizado" onAction="#marcarRealizado" styleClass="button-light" text="Marcar realizado" />
+            <Label fx:id="lblSubtotal" styleClass="section-title" text="Subtotal: L 0.00" />
+            <Label fx:id="lblIsv" styleClass="section-title" text="ISV: L 0.00" />
+            <Label fx:id="lblTotal" styleClass="total-label" text="Total: L 0.00" />
+        </HBox>
+    </children>
+</VBox>

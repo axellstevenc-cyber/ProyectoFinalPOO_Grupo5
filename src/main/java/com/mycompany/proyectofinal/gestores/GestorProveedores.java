@@ -38,6 +38,7 @@ public class GestorProveedores implements Serializable {
         proveedores.add(new Proveedor(codigo, nombre, contacto));
         siguienteCodigo++;
         guardarDatos();
+        sincronizarCatalogo(proveedores.get(proveedores.size() - 1));
     }
 
     public Proveedor buscarProveedor(String codigo) {
@@ -54,9 +55,11 @@ public class GestorProveedores implements Serializable {
         if (p == null) {
             throw new IllegalArgumentException("El proveedor con ese codigo no existe");
         }
-        p.setNombre(nombre);
-        p.setContacto(contacto);
+        Proveedor proveedorValidado = new Proveedor(codigo, nombre, contacto);
+        p.setNombre(proveedorValidado.getNombre());
+        p.setContacto(proveedorValidado.getContacto());
         guardarDatos();
+        sincronizarCatalogo(p);
     }
 
     public ArrayList<Proveedor> listarProveedores() {
@@ -80,6 +83,7 @@ public class GestorProveedores implements Serializable {
         }
         p.darDeBaja();
         guardarDatos();
+        sincronizarCatalogo(p);
     }
 
     public void reactivarProveedor(String codigo) {
@@ -89,6 +93,11 @@ public class GestorProveedores implements Serializable {
         }
         p.reactivar();
         guardarDatos();
+        sincronizarCatalogo(p);
+    }
+
+    private void sincronizarCatalogo(Proveedor proveedor) {
+        GestorProductos.getInstancia().sincronizarProveedor(proveedor);
     }
 
     public ArrayList<Proveedor> busquedaPorNombre(String busqueda) {
@@ -110,10 +119,8 @@ public class GestorProveedores implements Serializable {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(archivo))) {
             oos.writeObject(proveedores);
             oos.writeInt(siguienteCodigo);
-            System.out.println("Datos guardados");
         } catch (IOException e) {
-            System.err.println("Error guardando los datos: " + e.getMessage());
-            e.printStackTrace();
+            throw new IllegalStateException("No se pudieron guardar los proveedores.", e);
         }
     }
 
@@ -127,8 +134,7 @@ public class GestorProveedores implements Serializable {
             siguienteCodigo = ois.readInt();
             System.out.println("Datos cargados");
         } catch (IOException | ClassNotFoundException e) {
-            System.err.println("Error cargando los datos: " + e.getMessage());
-            e.printStackTrace();
+            throw new IllegalStateException("No se pudieron cargar los proveedores guardados. No se modificarán los datos.", e);
         }
     }
 }

@@ -2,6 +2,7 @@ package com.mycompany.proyectofinal.gestores;
 
 import com.mycompany.proyectofinal.eventos.EstadoEvento;
 import com.mycompany.proyectofinal.eventos.Evento;
+import com.mycompany.proyectofinal.eventos.ProductoEvento;
 import com.mycompany.proyectofinal.eventos.TipoEvento;
 import java.io.File;
 import java.io.FileInputStream;
@@ -41,10 +42,18 @@ public class GestorEventos implements Serializable {
     public Evento agregarEvento(String nombreEvento, String nombreCliente, String contactoCliente,
             TipoEvento tipoEvento, LocalDateTime fechaHora, int duracionHoras, String lugar,
             int cantidadInvitados) {
+        return agregarEvento(nombreEvento, nombreCliente, contactoCliente, tipoEvento, fechaHora,
+                duracionHoras, lugar, cantidadInvitados, new ArrayList<>());
+    }
+
+    public Evento agregarEvento(String nombreEvento, String nombreCliente, String contactoCliente,
+            TipoEvento tipoEvento, LocalDateTime fechaHora, int duracionHoras, String lugar,
+            int cantidadInvitados, ArrayList<ProductoEvento> servicios) {
         validarFechaNueva(fechaHora);
         String codigo = String.format("EVE-%03d", siguienteCodigo);
         Evento e = new Evento(codigo, nombreEvento, nombreCliente, contactoCliente, tipoEvento,
                 fechaHora, duracionHoras, lugar, cantidadInvitados);
+        e.reemplazarProductosEvento(servicios);
         eventos.add(e);
         siguienteCodigo++;
         guardarDatos();
@@ -63,20 +72,35 @@ public class GestorEventos implements Serializable {
     public void modificarEvento(String codigo, String nombreEvento, String nombreCliente,
             String contactoCliente, TipoEvento tipoEvento, LocalDateTime fechaHora,
             int duracionHoras, String lugar, int cantidadInvitados) {
-        Evento e = obtenerEvento(codigo);
+        modificarEvento(codigo, nombreEvento, nombreCliente, contactoCliente, tipoEvento, fechaHora,
+                duracionHoras, lugar, cantidadInvitados, obtenerEvento(codigo).getListaProductosDelEvento());
+    }
 
-        if (!fechaHora.toLocalDate().equals(e.getFechaHora().toLocalDate())) {
+    public void modificarEvento(String codigo, String nombreEvento, String nombreCliente,
+            String contactoCliente, TipoEvento tipoEvento, LocalDateTime fechaHora,
+            int duracionHoras, String lugar, int cantidadInvitados, ArrayList<ProductoEvento> servicios) {
+        Evento eventoActual = obtenerEvento(codigo);
+        if (fechaHora == null) {
+            throw new IllegalArgumentException("La fecha y hora son obligatorias.");
+        }
+
+        if (!fechaHora.toLocalDate().equals(eventoActual.getFechaHora().toLocalDate())) {
             validarFechaNueva(fechaHora);
         }
 
-        e.setNombreEvento(nombreEvento);
-        e.setNombreCliente(nombreCliente);
-        e.setContactoCliente(contactoCliente);
-        e.setTipoEvento(tipoEvento);
-        e.setFechaHora(fechaHora);
-        e.setDuracionHoras(duracionHoras);
-        e.setLugar(lugar);
-        e.setCantidadInvitados(cantidadInvitados);
+        Evento eventoValidado = new Evento(eventoActual.getCodigoEvento(), nombreEvento, nombreCliente,
+                contactoCliente, tipoEvento, fechaHora, duracionHoras, lugar, cantidadInvitados);
+        eventoValidado.reemplazarProductosEvento(servicios);
+
+        eventoActual.setNombreEvento(eventoValidado.getNombreEvento());
+        eventoActual.setNombreCliente(eventoValidado.getNombreCliente());
+        eventoActual.setContactoCliente(eventoValidado.getContactoCliente());
+        eventoActual.setTipoEvento(eventoValidado.getTipoEvento());
+        eventoActual.setFechaHora(eventoValidado.getFechaHora());
+        eventoActual.setDuracionHoras(eventoValidado.getDuracionHoras());
+        eventoActual.setLugar(eventoValidado.getLugar());
+        eventoActual.setCantidadInvitados(eventoValidado.getCantidadInvitados());
+        eventoActual.reemplazarProductosEvento(eventoValidado.getListaProductosDelEvento());
         guardarDatos();
     }
 
@@ -193,10 +217,8 @@ public class GestorEventos implements Serializable {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(archivo))) {
             oos.writeObject(eventos);
             oos.writeInt(siguienteCodigo);
-            System.out.println("Datos guardados");
         } catch (IOException e) {
-            System.err.println("Error guardando los datos: " + e.getMessage());
-            e.printStackTrace();
+            throw new IllegalStateException("No se pudieron guardar los eventos.", e);
         }
     }
 
@@ -208,10 +230,8 @@ public class GestorEventos implements Serializable {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARCHIVO))) {
             eventos = (ArrayList<Evento>) ois.readObject();
             siguienteCodigo = ois.readInt();
-            System.out.println("Datos cargados");
         } catch (IOException | ClassNotFoundException e) {
-            System.err.println("Error cargando los datos: " + e.getMessage());
-            e.printStackTrace();
+            throw new IllegalStateException("No se pudieron cargar los eventos guardados. No se modificarán los datos.", e);
         }
     }
 }

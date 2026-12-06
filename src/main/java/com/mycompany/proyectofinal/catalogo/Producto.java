@@ -65,7 +65,7 @@ public class Producto implements Serializable {
     }
 
     public void setCostoUnitario(double costoUnitario) {
-        if (costoUnitario <= 0) {
+        if (!Double.isFinite(costoUnitario) || costoUnitario <= 0) {
             throw new IllegalArgumentException("El costo unitario del producto debe ser mayor a 0.");
         }
         this.costoUnitario = costoUnitario;

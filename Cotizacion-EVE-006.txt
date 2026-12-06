@@ -1,0 +1,24 @@
+==================================================================================
+                                    EVENTOS +
+                           Cotización No. COT-2026-006
+                           Fecha de emisión: 06/12/2026
+==================================================================================
+Cliente : Pedro Sanchez                    Contacto : 98782432
+Evento  : FIesta Navideña                  Tipo     : Otro
+Fecha   : 24/12/2026 14:00                 Duración : 9 horas
+Lugar   : Salon principal                  Invitados: 70
+==================================================================================
+DESCRIPCION              PROVEEDOR        UNIDAD           C/U   CANT     SUBTOTAL
+----------------------------------------------------------------------------------
+Toldo gigante 10x10m     Mobiliario HN    Evento       5000.00      1      5000.00
+Fotografía y video       Foto Estudio     Hora         1200.00      9     10800.00
+DJ en vivo               AudioPro         Hora         1500.00      9     13500.00
+Estación de bocadillos   Banquetes Lux    Invitado      180.00     70     12600.00
+Menú de tres tiempos     Banquetes Lux    Invitado      600.00     70     42000.00
+Alquiler de sillas Ti... Mobiliario HN    Invitado      150.00     70     10500.00
+==================================================================================
+                                                           SUBTOTAL   L   94400.00
+                                                           ISV 15%    L   14160.00
+                                                           TOTAL      L  108560.00
+==================================================================================
+Cotización válida por 15 días. Se requiere 50% de anticipo para confirmar.

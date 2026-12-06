@@ -63,11 +63,12 @@ public class GestorProductos implements Serializable {
         if (p == null) {
             throw new IllegalArgumentException("El producto con ese codigo no existe");
         }
-        p.setDescripcion(descripcion);
-        p.setCategoria(categoria);
-        p.setCostoUnitario(costoUnitario);
-        p.setProveedor(proveedor);
-        p.setTipoCobro(tipoCobro);
+        Producto productoValidado = new Producto(codigo, descripcion, categoria, costoUnitario, proveedor, tipoCobro);
+        p.setDescripcion(productoValidado.getDescripcion());
+        p.setCategoria(productoValidado.getCategoria());
+        p.setCostoUnitario(productoValidado.getCostoUnitario());
+        p.setProveedor(productoValidado.getProveedor());
+        p.setTipoCobro(productoValidado.getTipoCobro());
         guardarDatos();
     }
 
@@ -93,6 +94,18 @@ public class GestorProductos implements Serializable {
             }
         }
         return listaPorProveedor;
+    }
+
+    public void sincronizarProveedor(Proveedor proveedor) {
+        if (proveedor == null) {
+            throw new IllegalArgumentException("El proveedor es obligatorio.");
+        }
+        for (Producto producto : productos) {
+            if (producto.getProveedor().getCodigoProveedor().equalsIgnoreCase(proveedor.getCodigoProveedor())) {
+                producto.setProveedor(proveedor);
+            }
+        }
+        guardarDatos();
     }
 
     public void darDeBajaProducto(String codigo) {
@@ -132,10 +145,8 @@ public class GestorProductos implements Serializable {
         try (ObjectOutputStream oosCat = new ObjectOutputStream(new FileOutputStream(archivo))) {
             oosCat.writeObject(productos);
             oosCat.writeInt(siguienteCodigo);
-            System.out.println("Datos guardados");
         } catch (IOException e) {
-            System.err.println("Error guardando los datos: " + e.getMessage());
-            e.printStackTrace();
+            throw new IllegalStateException("No se pudo guardar el catálogo de productos.", e);
         }
     }
 
@@ -149,8 +160,7 @@ public class GestorProductos implements Serializable {
             siguienteCodigo = ois.readInt();
             System.out.println("Datos cargardos");
         } catch (IOException | ClassNotFoundException e) {
-            System.err.println("Error guardando los datos: " + e.getMessage());
-            e.printStackTrace();
+            throw new IllegalStateException("No se pudo cargar el catálogo guardado. No se modificarán los datos.", e);
         }
     }
 

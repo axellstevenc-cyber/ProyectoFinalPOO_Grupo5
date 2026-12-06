@@ -15,7 +15,7 @@ import java.util.ArrayList;
  */
 public class GenerarCotizacion {
 
-    private static final String NOMBRE_EMPRESA = "Corporación de Eventos HN, S. de R.L.";
+    private static final String NOMBRE_EMPRESA = "EVENTOS +";
     private static final int DIAS_VIGENCIA = 15;
     private static final int PORCENTAJE_ANTICIPO = 50;
     private static final int ANCHO = 82;
@@ -78,6 +78,9 @@ public class GenerarCotizacion {
 
             pw.printf("Cotización válida por %d días. Se requiere %d%% de anticipo para confirmar.%n",
                     DIAS_VIGENCIA, PORCENTAJE_ANTICIPO);
+            if (pw.checkError()) {
+                throw new IOException("No se pudo escribir completamente el archivo de cotización.");
+            }
         }
     }
 
