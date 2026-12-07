@@ -21,27 +21,49 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 public class ProveedoresController {
-    @FXML private TableView<Proveedor> tablaProveedores;
-    @FXML private TableColumn<Proveedor, String> colProvCodigo;
-    @FXML private TableColumn<Proveedor, String> colProvNombre;
-    @FXML private TableColumn<Proveedor, String> colProvContacto;
-    @FXML private TableColumn<Proveedor, String> colProvEstado;
-    @FXML private Label lblCodigoProveedor;
-    @FXML private TextField txtNombreProveedor;
-    @FXML private TextField txtContactoProveedor;
-    @FXML private TableView<Producto> tablaProductos;
-    @FXML private TableColumn<Producto, String> colProdCodigo;
-    @FXML private TableColumn<Producto, String> colProdDescripcion;
-    @FXML private TableColumn<Producto, String> colProdCategoria;
-    @FXML private TableColumn<Producto, String> colProdCosto;
-    @FXML private TableColumn<Producto, String> colProdCobro;
-    @FXML private TableColumn<Producto, String> colProdEstado;
-    @FXML private Label lblCodigoProducto;
-    @FXML private TextField txtDescripcion;
-    @FXML private ComboBox<CategoriaProducto> cmbCategoria;
-    @FXML private TextField txtCosto;
-    @FXML private ComboBox<Proveedor> cmbProveedor;
-    @FXML private ComboBox<String> cmbTipoCobro;
+
+    @FXML
+    private TableView<Proveedor> tablaProveedores;
+    @FXML
+    private TableColumn<Proveedor, String> colProvCodigo;
+    @FXML
+    private TableColumn<Proveedor, String> colProvNombre;
+    @FXML
+    private TableColumn<Proveedor, String> colProvContacto;
+    @FXML
+    private TableColumn<Proveedor, String> colProvEstado;
+    @FXML
+    private Label lblCodigoProveedor;
+    @FXML
+    private TextField txtNombreProveedor;
+    @FXML
+    private TextField txtContactoProveedor;
+    @FXML
+    private TableView<Producto> tablaProductos;
+    @FXML
+    private TableColumn<Producto, String> colProdCodigo;
+    @FXML
+    private TableColumn<Producto, String> colProdDescripcion;
+    @FXML
+    private TableColumn<Producto, String> colProdCategoria;
+    @FXML
+    private TableColumn<Producto, String> colProdCosto;
+    @FXML
+    private TableColumn<Producto, String> colProdCobro;
+    @FXML
+    private TableColumn<Producto, String> colProdEstado;
+    @FXML
+    private Label lblCodigoProducto;
+    @FXML
+    private TextField txtDescripcion;
+    @FXML
+    private ComboBox<CategoriaProducto> cmbCategoria;
+    @FXML
+    private TextField txtCosto;
+    @FXML
+    private ComboBox<Proveedor> cmbProveedor;
+    @FXML
+    private ComboBox<String> cmbTipoCobro;
 
     private final GestorProveedores gestorProveedores = GestorProveedores.getInstancia();
     private final GestorProductos gestorProductos = GestorProductos.getInstancia();
@@ -79,22 +101,35 @@ public class ProveedoresController {
             }
             limpiarProveedor();
             actualizarListas();
-        } catch (RuntimeException error) { mostrarError(error.getMessage()); }
+        } catch (RuntimeException error) {
+            mostrarError(error.getMessage());
+        }
     }
 
     @FXML
     private void alternarProveedor() {
         Proveedor proveedor = tablaProveedores.getSelectionModel().getSelectedItem();
-        if (proveedor == null) { mostrarError("Selecciona un proveedor."); return; }
+        if (proveedor == null) {
+            mostrarError("Selecciona un proveedor.");
+            return;
+        }
         try {
-            if (proveedor.isActivo()) gestorProveedores.darDeBajaProveedor(proveedor.getCodigoProveedor());
-            else gestorProveedores.reactivarProveedor(proveedor.getCodigoProveedor());
+            if (proveedor.isActivo()) {
+                gestorProveedores.darDeBajaProveedor(proveedor.getCodigoProveedor());
+            } else {
+                gestorProveedores.reactivarProveedor(proveedor.getCodigoProveedor());
+            }
             actualizarListas();
             tablaProveedores.getSelectionModel().select(proveedor);
-        } catch (RuntimeException error) { mostrarError(error.getMessage()); }
+            tablaProveedores.refresh();
+            tablaProductos.refresh();
+        } catch (RuntimeException error) {
+            mostrarError(error.getMessage());
+        }
     }
 
-    @FXML private void limpiarProveedor() {
+    @FXML
+    private void limpiarProveedor() {
         lblCodigoProveedor.setText("");
         txtNombreProveedor.clear();
         txtContactoProveedor.clear();
@@ -106,9 +141,13 @@ public class ProveedoresController {
     private void guardarProducto() {
         try {
             Proveedor proveedor = cmbProveedor.getValue();
-            if (proveedor == null) throw new IllegalArgumentException("Selecciona el proveedor del servicio.");
+            if (proveedor == null) {
+                throw new IllegalArgumentException("Selecciona el proveedor del servicio.");
+            }
             CategoriaProducto categoriaSeleccionada = cmbCategoria.getValue();
-            if (categoriaSeleccionada == null) throw new IllegalArgumentException("Selecciona la categoría.");
+            if (categoriaSeleccionada == null) {
+                throw new IllegalArgumentException("Selecciona la categoría.");
+            }
             TipoCobro formaCobroSeleccionada = crearTipoCobro(cmbTipoCobro.getValue());
             double costoUnitario = Double.parseDouble(txtCosto.getText().trim().replace(',', '.'));
             if (lblCodigoProducto.getText().isBlank()) {
@@ -128,16 +167,27 @@ public class ProveedoresController {
     @FXML
     private void alternarProducto() {
         Producto producto = tablaProductos.getSelectionModel().getSelectedItem();
-        if (producto == null) { mostrarError("Selecciona un servicio."); return; }
+        if (producto == null) {
+            mostrarError("Selecciona un servicio.");
+            return;
+        }
         try {
-            if (producto.isActivo()) gestorProductos.darDeBajaProducto(producto.getCodigoProducto());
-            else gestorProductos.reactivarProducto(producto.getCodigoProducto());
+            if (producto.isActivo()) {
+                gestorProductos.darDeBajaProducto(producto.getCodigoProducto());
+            } else {
+                gestorProductos.reactivarProducto(producto.getCodigoProducto());
+            }
             actualizarListas();
             tablaProductos.getSelectionModel().select(producto);
-        } catch (RuntimeException error) { mostrarError(error.getMessage()); }
+            tablaProveedores.refresh();
+            tablaProductos.refresh();
+        } catch (RuntimeException error) {
+            mostrarError(error.getMessage());
+        }
     }
 
-    @FXML private void limpiarProducto() {
+    @FXML
+    private void limpiarProducto() {
         lblCodigoProducto.setText("");
         txtDescripcion.clear();
         txtCosto.clear();
@@ -149,12 +199,17 @@ public class ProveedoresController {
 
     @FXML
     private void inicio() {
-        try { App.mostrarPantalla("primary", null); }
-        catch (IOException error) { mostrarError("No se pudo volver al inicio: " + error.getMessage()); }
+        try {
+            App.mostrarPantalla("primary", null);
+        } catch (IOException error) {
+            mostrarError("No se pudo volver al inicio: " + error.getMessage());
+        }
     }
 
     private void seleccionarProveedor(Proveedor proveedor) {
-        if (proveedor == null) return;
+        if (proveedor == null) {
+            return;
+        }
         lblCodigoProveedor.setText(proveedor.getCodigoProveedor());
         txtNombreProveedor.setText(proveedor.getNombre());
         txtContactoProveedor.setText(proveedor.getContacto());
@@ -162,7 +217,9 @@ public class ProveedoresController {
     }
 
     private void seleccionarProducto(Producto producto) {
-        if (producto == null) return;
+        if (producto == null) {
+            return;
+        }
         lblCodigoProducto.setText(producto.getCodigoProducto());
         txtDescripcion.setText(producto.getDescripcion());
         cmbCategoria.setValue(producto.getCategoria());
@@ -177,22 +234,35 @@ public class ProveedoresController {
         Proveedor proveedorSeleccionado = tablaProveedores.getSelectionModel().getSelectedItem();
         if (proveedorSeleccionado != null) {
             tablaProductos.setItems(FXCollections.observableArrayList(gestorProductos.listarPorProveedor(proveedorSeleccionado)));
+        } else {
+            tablaProductos.setItems(FXCollections.observableArrayList(gestorProductos.listarProductos()));
         }
-        else tablaProductos.setItems(FXCollections.observableArrayList(gestorProductos.listarProductos()));
     }
 
     private TipoCobro crearTipoCobro(String formaCobro) {
-        if ("Por invitado".equals(formaCobro)) return new PorInvitado();
-        if ("Por evento".equals(formaCobro)) return new PorEvento();
-        if ("Por hora".equals(formaCobro)) return new PorHora();
+        if ("Por invitado".equals(formaCobro)) {
+            return new PorInvitado();
+        }
+        if ("Por evento".equals(formaCobro)) {
+            return new PorEvento();
+        }
+        if ("Por hora".equals(formaCobro)) {
+            return new PorHora();
+        }
         throw new IllegalArgumentException("Selecciona la forma de cobro.");
     }
 
     private String nombreTipoCobro(TipoCobro formaCobro) {
-        if (formaCobro instanceof PorInvitado) return "Por invitado";
-        if (formaCobro instanceof PorHora) return "Por hora";
+        if (formaCobro instanceof PorInvitado) {
+            return "Por invitado";
+        }
+        if (formaCobro instanceof PorHora) {
+            return "Por hora";
+        }
         return "Por evento";
     }
 
-    private void mostrarError(String mensajeError) { new Alert(Alert.AlertType.ERROR, mensajeError).showAndWait(); }
+    private void mostrarError(String mensajeError) {
+        new Alert(Alert.AlertType.ERROR, mensajeError).showAndWait();
+    }
 }
