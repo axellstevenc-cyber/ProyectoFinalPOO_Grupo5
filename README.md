@@ -1,13 +1,8 @@
-# Eventos y Más - Sistema de Gestión de Eventos
+Eventos +
+Sistema de Gestión de Eventos
 
-Proyecto Final de Programación Orientada a Objetos (UNAH, III PAC 2026).
-Aplicación de escritorio desarrollada con JavaFX. Equipo No. ___
-
-Integrantes:
-
-- ___
-- ___
-- ___
+Proyecto Final de Programación Orientada a Objetos.
+Aplicación de escritorio desarrollada con JavaFX. Equipo No 5
 
 ## Requisitos
 
